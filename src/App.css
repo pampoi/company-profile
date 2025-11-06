@@ -1,38 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Light mode variables */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  
+  --border-light: #e5e7eb;
+  --border-medium: #d1d5db;
+  
+  --accent-primary: #2563eb;
+  --accent-secondary: #fbbf24;
+  --accent-success: #10b981;
+  
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --logo-color: #2563eb;
+  --nav-color: #333;
+  --nav-hover-color: #2563eb;
+  --nav-divider: #e5e7eb;
+  --nav-mobile-bg: white;
+  
+  --card-bg: white;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  
+  --toggle-bg: #f1f5f9;
+  --toggle-border: #e2e8f0;
+  --track-bg: #cbd5e1;
+  --menu-toggle-color: #333;
+}
+
+:root[class="dark"] {
+  /* Dark mode variables */
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --bg-tertiary: #374151;
+  
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  
+  --border-light: #374151;
+  --border-medium: #4b5563;
+  
+  --accent-primary: #60a5fa;
+  --accent-secondary: #fbbf24;
+  --accent-success: #34d399;
+  
+  --header-bg: rgba(17, 24, 39, 0.95);
+  --logo-color: #60a5fa;
+  --nav-color: #e5e7eb;
+  --nav-hover-color: #60a5fa;
+  --nav-divider: #374151;
+  --nav-mobile-bg: #1f2937;
+  
+  --card-bg: #1f2937;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  
+  --toggle-bg: #374151;
+  --toggle-border: #4b5563;
+  --track-bg: #4b5563;
+  --menu-toggle-color: #e5e7eb;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 .App {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+main {
+  padding-top: 80px; /* Untuk header fixed */
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global container class */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Global button styles */
+.btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.btn-primary {
+  background: var(--accent-secondary, #fbbf24);
+  color: #1f2937;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.btn-primary:hover {
+  background: #f59e0b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border-medium);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-primary);
   color: white;
+  transform: translateY(-2px);
 }
 
-.App-link {
-  color: #61dafb;
+.btn-full {
+  width: 100%;
+  margin-top: 1rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Section title global styles */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 1000px;
   }
-  to {
-    transform: rotate(360deg);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+  
+  main {
+    padding-top: 70px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
   }
 }

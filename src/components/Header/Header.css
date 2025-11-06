@@ -1,0 +1,143 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--header-bg, rgba(255, 255, 255, 0.95));
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 1rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+:root[class="dark"] .header {
+  background: var(--header-bg-dark, rgba(17, 24, 39, 0.95));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo a {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--logo-color, #2563eb);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+:root[class="dark"] .logo a {
+  color: var(--logo-color-dark, #60a5fa);
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--nav-color, #333);
+  font-weight: 500;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+:root[class="dark"] .nav a {
+  color: var(--nav-color-dark, #e5e7eb);
+}
+
+.nav a:hover {
+  color: var(--nav-hover-color, #2563eb);
+}
+
+:root[class="dark"] .nav a:hover {
+  color: var(--nav-hover-color-dark, #60a5fa);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.desktop-dark-toggle {
+  display: block;
+}
+
+.nav-dark-toggle {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--menu-toggle-color, #333);
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+:root[class="dark"] .menu-toggle span {
+  background: var(--menu-toggle-color-dark, #e5e7eb);
+}
+
+@media (max-width: 768px) {
+  .desktop-dark-toggle {
+    display: none;
+  }
+
+  .nav-dark-toggle {
+    display: block;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--nav-divider, #e5e7eb);
+  }
+
+  :root[class="dark"] .nav-dark-toggle {
+    border-top-color: var(--nav-divider-dark, #374151);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--nav-mobile-bg, white);
+    flex-direction: column;
+    padding: 2rem;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+  }
+
+  :root[class="dark"] .nav {
+    background: var(--nav-mobile-bg-dark, #1f2937);
+  }
+
+  .nav-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+}
